@@ -77,19 +77,45 @@ flowchart TD
 
 ## 1-Click Quickstart
 
-### 1. Install Dependencies & Configure Agents
+### Option A: Zero-Install NPX CLI (Recommended)
+
+Run the interactive installer directly via `npx` (requires Node.js & Python 3.10+):
+```powershell
+npx -y nexus-pilot-desktop install
+```
+
+Or target a specific AI agent non-interactively:
+```powershell
+npx -y nexus-pilot-desktop install --agent all
+npx -y nexus-pilot-desktop install --agent antigravity
+npx -y nexus-pilot-desktop install --agent claude
+npx -y nexus-pilot-desktop install --ide cursor
+npx -y nexus-pilot-desktop install --ide windsurf
+```
+
+Other CLI commands:
+```powershell
+npx -y nexus-pilot-desktop doctor      # Run environment & accessibility diagnostics
+npx -y nexus-pilot-desktop serve       # Start the MCP server daemon over stdio
+npx -y nexus-pilot-desktop             # Default: start the MCP server daemon over stdio
+npx -y nexus-pilot-desktop --help      # Show all CLI options and examples
+```
+
+### Option B: Local Repository Scripts
+
+#### 1. Install Dependencies & Configure Agents
 Run the universal installer from PowerShell:
 ```powershell
 powershell -ExecutionPolicy Bypass -File nexus-pilot/scripts/install-agents.ps1
 ```
 *(Or double-click `nexus-pilot/install-agents.bat` in Windows Explorer).*
 
-### 2. Verify Your Environment
+#### 2. Verify Your Environment
 ```powershell
 powershell -ExecutionPolicy Bypass -File nexus-pilot/scripts/verify-environment.ps1
 ```
 
-### 3. Run Automated Tests
+#### 3. Run Automated Tests
 ```powershell
 python nexus-pilot/tests/test_pilot.py
 ```

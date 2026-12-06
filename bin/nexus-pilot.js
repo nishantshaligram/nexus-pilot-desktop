@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 
+import { readFileSync } from 'node:fs';
 import { startMcpServer } from '../src/server-runner.js';
 import { runInstaller } from '../src/installer.js';
 import { runDoctor } from '../src/doctor.js';
+
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 const args = process.argv.slice(2);
 const command = args[0]?.toLowerCase();
@@ -62,7 +65,7 @@ switch (command) {
     break;
   case '--version':
   case '-v':
-    console.log('nexus-pilot v1.0.0');
+    console.log(`${pkg.name} v${pkg.version}`);
     break;
   default:
     // When invoked with no args or unrecognized flag, start the MCP server directly
