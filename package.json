@@ -5,8 +5,8 @@
   "type": "module",
   "main": "./src/index.js",
   "bin": {
-    "nexus-pilot-desktop": "./bin/nexus-pilot.js",
-    "nexus-pilot": "./bin/nexus-pilot.js"
+    "nexus-pilot-desktop": "bin/nexus-pilot.js",
+    "nexus-pilot": "bin/nexus-pilot.js"
   },
   "files": [
     "bin",
@@ -43,7 +43,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nishantshaligram/nexus-pilot-desktop.git"
+    "url": "git+https://github.com/nishantshaligram/nexus-pilot-desktop.git"
   },
   "homepage": "https://nishantshaligram.github.io/nexus-pilot-desktop/",
   "bugs": {
