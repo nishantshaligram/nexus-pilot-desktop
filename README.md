@@ -1,5 +1,7 @@
 # NexusPilot: Desktop 🖥️⚡
 
+[![Verified by M8ven](https://m8ven.ai/badge/mcp/nishantshaligram/nexus-pilot-desktop)](https://m8ven.ai/mcp/nishantshaligram/nexus-pilot-desktop?s=readme)
+
 <p align="center">
   <img src="docs/assets/brand_logo.jpg" width="460" alt="NexusPilot Desktop Banner" />
 </p>
@@ -121,6 +123,19 @@ python nexus-pilot/tests/test_pilot.py
 ```
 
 ---
+
+
+### Codex
+
+Add the MCP server to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.nexus-pilot-desktop]
+command = "npx"
+args = ["-y", "nexus-pilot-desktop", "serve"]
+```
+
+Then restart Codex and ask it to list the nexus-pilot-desktop tools to verify the connection.
 
 ## MCP Tools Reference
 
