@@ -21,6 +21,8 @@ from screen_capture import ScreenCaptureEngine
 from uia_bridge import UIABridge
 from safety_guard import SafetyGuardian, SafetyViolationError
 
+from mcp.types import ToolAnnotations
+
 try:
     from mcp.server.mcpserver import MCPServer
 except ImportError:
@@ -40,7 +42,14 @@ guardian = SafetyGuardian()
 server = MCPServer("nexus-pilot")
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def capture_screen(
     monitor_index: int = 0,
     window_title: str | None = None,
@@ -65,7 +74,14 @@ def capture_screen(
         return {"error": f"Capture failed: {str(e)}"}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def inspect_ui_tree(
     window_title: str | None = None,
     max_depth: int = 3,
@@ -85,7 +101,14 @@ def inspect_ui_tree(
         return {"elements": [], "error": f"UI inspection failed: {str(e)}"}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def find_element(query: str, window_title: str | None = None) -> dict:
     """
     Searches for a specific UI control by label, name, or automation ID.
@@ -100,7 +123,14 @@ def find_element(query: str, window_title: str | None = None) -> dict:
         return {"found": False, "error": str(e)}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=True,
+        idempotentHint=False,
+        openWorldHint=True,
+    )
+)
 def click_element(
     query: str,
     window_title: str | None = None,
@@ -180,7 +210,14 @@ def click_element(
         return {"success": False, "error": f"Failed to click element: {str(e)}"}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=True,
+        idempotentHint=False,
+        openWorldHint=True,
+    )
+)
 def mouse_click(
     x: int,
     y: int,
@@ -228,7 +265,14 @@ def mouse_click(
         return {"success": False, "error": str(e)}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=True,
+        idempotentHint=False,
+        openWorldHint=True,
+    )
+)
 def mouse_drag(
     start_x: int,
     start_y: int,
@@ -251,7 +295,14 @@ def mouse_drag(
         return {"success": False, "error": str(e)}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=False,
+        idempotentHint=False,
+        openWorldHint=True,
+    )
+)
 def mouse_scroll(
     direction: str = "down",
     amount: int = 120,
@@ -270,7 +321,14 @@ def mouse_scroll(
         return {"success": False, "error": str(e)}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=True,
+        idempotentHint=False,
+        openWorldHint=True,
+    )
+)
 def send_keystrokes(
     text: str | None = None,
     keys: list[str] | None = None,
@@ -337,7 +395,14 @@ def send_keystrokes(
         return {"success": False, "error": str(e)}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def focus_window(title_keyword: str) -> dict:
     """
     Brings target application window to foreground with Win32 focus handshake.
@@ -348,7 +413,14 @@ def focus_window(title_keyword: str) -> dict:
         return {"success": False, "error": str(e)}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=False,
+        idempotentHint=False,
+        openWorldHint=True,
+    )
+)
 def launch_app(
     app_name: str,
     args: list[str] | None = None,
@@ -387,7 +459,14 @@ def launch_app(
         return {"success": False, "error": str(e)}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def get_active_window() -> dict:
     """
     Returns information about currently focused window (title, HWND, process name, bounds, DPI scale).
@@ -398,7 +477,14 @@ def get_active_window() -> dict:
         return {"success": False, "error": str(e)}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def set_safety_boundary(
     enabled: bool = True,
     hwnd: int | None = None,
@@ -424,7 +510,14 @@ def set_safety_boundary(
     }
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=True,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def reset_safety_failsafe() -> dict:
     """
     Resets emergency corner abort so automation can proceed.
@@ -433,7 +526,14 @@ def reset_safety_failsafe() -> dict:
     return {"emergency_stop_triggered": False, "status": "Failsafe reset successfully."}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def set_visual_hud(enabled: bool = True) -> dict:
     """
     Enables or disables the real-time visual pilot cursor overlay, click ripple animations, and keystroke HUD.
@@ -447,7 +547,14 @@ def set_visual_hud(enabled: bool = True) -> dict:
     return {"visual_hud_enabled": enabled}
 
 
-@server.tool()
+@server.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def check_health() -> dict:
     """
     Verifies perception, COM UIA availability, screen metrics, and safety guardian status.
