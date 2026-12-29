@@ -3,6 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { findPythonExecutable } from './server-runner.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -112,7 +113,7 @@ export async function runInstaller(targetAgent = null) {
   const normalizedTarget = targetAgent.toLowerCase();
 
   const mcpServerDef = {
-    command: 'python',
+    command: findPythonExecutable() ?? (process.platform === 'win32' ? 'python' : 'python3'),
     args: [serverPath],
     description: 'NexusPilot Windows Desktop Computer-Use Engine'
   };
