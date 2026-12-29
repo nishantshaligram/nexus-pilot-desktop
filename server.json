@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nishantshaligram/nexus-pilot-desktop",
+  "title": "NexusPilot Desktop",
+  "description": "Windows desktop computer-use for AI agents: vision, mouse, keyboard, UI Automation.",
+  "repository": {
+    "url": "https://github.com/nishantshaligram/nexus-pilot-desktop",
+    "source": "github"
+  },
+  "version": "1.0.4",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "nexus-pilot-desktop",
+      "version": "1.0.4",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
