@@ -17,6 +17,11 @@ from screen_capture import ScreenCaptureEngine
 from uia_bridge import UIABridge
 from safety_guard import SafetyGuardian, SafetyViolationError
 
+# Tool annotation/coverage contract tests (also runnable standalone);
+# imported here so CI, which runs this file directly, executes them too.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_tool_coverage import TestToolCoverage  # noqa: F401
+
 
 class TestInputSynthesizer(unittest.TestCase):
     def setUp(self):
