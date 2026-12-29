@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-29
+
+### Fixed
+- Python launcher resolution: synchronous probe with platform-aware candidates (Windows `py, python, python3`; otherwise `python3, python, py`), Python >= 3.10 verified, `NEXUSPILOT_PYTHON` override supported, and required Python dependencies checked up front so missing installs fail fast with pip guidance instead of hanging.
+
+### Added
+- Tool test coverage for all 15 MCP tools, including annotation-contract tests for every tool.
+
+
 ## [1.0.2] - 2026-12-26
 
 ### Added
