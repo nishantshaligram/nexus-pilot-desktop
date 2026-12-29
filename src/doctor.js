@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
 import os from 'node:os';
+import { findPythonExecutable, probePython } from './server-runner.js';
 
 export function runDoctor() {
   console.log('\n\x1b[36m=======================================================');
@@ -17,18 +18,11 @@ export function runDoctor() {
   }
 
   // 2. Python Environment
-  let pythonCmd = 'python';
-  try {
-    const pyVer = execSync('python --version', { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
-    console.log(`\x1b[32m[✓]\x1b[0m Python: ${pyVer}`);
-  } catch {
-    try {
-      const pyVer = execSync('py --version', { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
-      pythonCmd = 'py';
-      console.log(`\x1b[32m[✓]\x1b[0m Python (via py launcher): ${pyVer}`);
-    } catch {
-      console.log('\x1b[31m[✗]\x1b[0m Python 3.10+ not found on PATH! Please install Python from https://python.org');
-    }
+  const pythonCmd = findPythonExecutable();
+  if (pythonCmd) {
+    console.log(`\x1b[32m[✓]\x1b[0m Python: ${probePython(pythonCmd).version} (via '${pythonCmd}')`);
+  } else {
+    console.log('\x1b[31m[✗]\x1b[0m Python 3.10+ not found on PATH! Please install Python from https://python.org or set NEXUSPILOT_PYTHON.');
   }
 
   // 3. Core Python Dependencies
