@@ -1,6 +1,6 @@
 {
   "name": "nexus-pilot-desktop",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "mcpName": "io.github.nishantshaligram/nexus-pilot-desktop",
   "description": "Universal Desktop Computer-Use MCP Suite & Antigravity Plugin for AI Coding Agents",
   "type": "module",
