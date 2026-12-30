@@ -1,6 +1,10 @@
+# NexusPilot Desktop runtime dependencies (Python 3.10+).
+# Auto-installed into a cached virtualenv on first run unless
+# NEXUSPILOT_NO_AUTO_INSTALL=1 is set. Desktop-control packages are
+# Windows-only; the MCP SDK is required on every platform.
 mcp>=2.0.0
-pywin32>=306
-mss>=10.0.0
-pillow>=10.0.0
-comtypes>=1.4.0
-psutil>=5.9.0
+pywin32>=306; sys_platform == 'win32'
+mss>=10.0.0; sys_platform == 'win32'
+pillow>=10.0.0; sys_platform == 'win32'
+comtypes>=1.4.0; sys_platform == 'win32'
+psutil>=5.9.0; sys_platform == 'win32'

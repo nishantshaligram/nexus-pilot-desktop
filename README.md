@@ -91,6 +91,8 @@ Run the interactive installer directly via `npx` (requires Node.js & Python 3.10
 npx -y nexus-pilot-desktop install
 ```
 
+> **Python dependencies:** on first `serve` run, if the required Python packages are missing, NexusPilot automatically creates a cached virtualenv (per package + version, in your user cache directory) and installs `requirements.txt` into it — no manual `pip install` needed. Set `NEXUSPILOT_NO_AUTO_INSTALL=1` to disable, or `NEXUSPILOT_PYTHON` to use your own interpreter (never auto-provisioned).
+
 Or target a specific AI agent non-interactively:
 ```powershell
 npx -y nexus-pilot-desktop install --agent all
