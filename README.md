@@ -1,6 +1,7 @@
 # NexusPilot: Desktop 🖥️⚡
 
 [![Verified by M8ven](https://m8ven.ai/badge/mcp/nishantshaligram/nexus-pilot-desktop)](https://m8ven.ai/mcp/nishantshaligram/nexus-pilot-desktop?s=readme)
+[![Glama](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-desktop/badges/score.svg)](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-desktop)
 
 <p align="center">
   <img src="docs/assets/brand_logo.jpg" width="460" alt="NexusPilot Desktop Banner" />
