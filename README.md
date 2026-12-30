@@ -4,6 +4,10 @@
 [![Glama](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-desktop/badges/score.svg)](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-desktop)
 
 <p align="center">
+  <img src="assets/demo.gif" width="800" alt="NexusPilot Desktop demo: doctor check, screen capture, app launch, element finding, typing and saving via MCP tools" />
+</p>
+
+<p align="center">
   <img src="docs/assets/brand_logo.jpg" width="460" alt="NexusPilot Desktop Banner" />
 </p>
 
