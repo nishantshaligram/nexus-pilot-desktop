@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Python dependency auto-provisioning: when required Python packages are missing, first `serve` run creates a cached virtualenv (keyed by package + version) and installs `requirements.txt` automatically, so `npx` works without manual `pip install`. Opt out with `NEXUSPILOT_NO_AUTO_INSTALL=1`; `NEXUSPILOT_PYTHON` override is respected and never provisioned. Falls back to fail-fast pip guidance on error.
+
 ## [1.0.4] - 2026-12-29
 
 ### Added

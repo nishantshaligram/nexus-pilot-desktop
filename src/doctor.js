@@ -33,7 +33,7 @@ export function runDoctor() {
       execSync(`${pythonCmd} -c "import ${pkg}"`, { stdio: 'ignore' });
       console.log(`  \x1b[32m[✓]\x1b[0m ${pkg}: Available`);
     } catch {
-      console.log(`  \x1b[31m[✗]\x1b[0m ${pkg}: Not installed (run 'pip install ${pkg}')`);
+      console.log(`  \x1b[31m[✗]\x1b[0m ${pkg}: Not installed (auto-installed into a cached venv on first serve run; or run 'pip install ${pkg}')`);
     }
   }
 
